@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Trip } from '../models/trip';
 
@@ -10,4 +10,11 @@ import { Trip } from '../models/trip';
 })
 export class TripCard {
   @Input() trip!: Trip;
+  @Output() deleteRequested = new EventEmitter<string>();
+
+  deleteTrip(): void {
+    if (confirm(`Delete ${this.trip.name}?`)) {
+      this.deleteRequested.emit(this.trip.code);
+    }
+  }
 }

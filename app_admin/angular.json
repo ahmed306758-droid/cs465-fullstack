@@ -38,9 +38,15 @@
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
-      "architect": {
-        "build": {
-          "builder": "@angular/build:application",
+    "architect": {
+      "test": {
+       "builder": "@angular/build:unit-test",
+       "options": {
+         "tsConfig": "tsconfig.spec.json"
+      }
+    },
+  "build": {
+    "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",

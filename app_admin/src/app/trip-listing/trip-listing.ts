@@ -17,6 +17,10 @@ export class TripListing implements OnInit {
   constructor(private tripDataService: TripDataService) {}
 
   ngOnInit(): void {
+    this.getTrips();
+  }
+
+  getTrips(): void {
     this.tripDataService.getTrips().subscribe({
       next: (trips) => {
         this.trips.set(trips);
@@ -25,6 +29,24 @@ export class TripListing implements OnInit {
       error: (error) => {
         console.error(error);
         this.message.set('Unable to retrieve trips.');
+      }
+    });
+  }
+
+  deleteTrip(tripCode: string): void {
+    this.tripDataService.deleteTrip(tripCode).subscribe({
+      next: () => {
+        this.trips.update(trips =>
+          trips.filter(trip => trip.code !== tripCode)
+        );
+
+        this.message.set(
+          `There are ${this.trips().length} trips available.`
+        );
+      },
+      error: (error) => {
+        console.error(error);
+        this.message.set('Unable to delete trip.');
       }
     });
   }

@@ -28,3 +28,12 @@ button {
 button:hover {
   background-color: #0b5ed7;
 }
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+  margin-left: 10px;
+}
+
+.delete-btn:hover {
+  background-color: #bb2d3b;
+}
