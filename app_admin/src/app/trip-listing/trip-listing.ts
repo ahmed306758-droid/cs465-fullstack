@@ -1,0 +1,31 @@
+import { Component, OnInit, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Trip } from '../models/trip';
+import { TripDataService } from '../services/trip-data';
+import { TripCard } from '../trip-card/trip-card';
+
+@Component({
+  imports: [RouterLink, TripCard],
+  selector: 'app-trip-listing',
+  styleUrl: './trip-listing.css',
+  templateUrl: './trip-listing.html',
+})
+export class TripListing implements OnInit {
+  trips = signal<Trip[]>([]);
+  message = signal('Loading trips...');
+
+  constructor(private tripDataService: TripDataService) {}
+
+  ngOnInit(): void {
+    this.tripDataService.getTrips().subscribe({
+      next: (trips) => {
+        this.trips.set(trips);
+        this.message.set(`There are ${trips.length} trips available.`);
+      },
+      error: (error) => {
+        console.error(error);
+        this.message.set('Unable to retrieve trips.');
+      }
+    });
+  }
+}

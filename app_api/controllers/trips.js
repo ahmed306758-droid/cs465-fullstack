@@ -34,7 +34,79 @@ const tripsFindByCode = async (req, res) => {
   }
 };
 
+// POST /api/trips - add a new trip
+const tripsAddTrip = async (req, res) => {
+  try {
+    const existing = await Trip.findOne({
+      code: req.body.code
+    });
+
+    if (existing) {
+      return res.status(409).json({
+        message: 'Trip code already exists'
+      });
+    }
+
+    const trip = await Trip.create({
+      code: req.body.code,
+      name: req.body.name,
+      length: req.body.length,
+      start: req.body.start,
+      resort: req.body.resort,
+      perPerson: req.body.perPerson,
+      image: req.body.image,
+      description: req.body.description
+    });
+
+    return res.status(201).json(trip);
+  } catch (err) {
+    console.error('Error adding trip:', err);
+    if (err.code === 11000) {
+      return res.status(409).json({ message: 'Trip code already exists' });
+    }
+    if (err.name === 'ValidationError') {
+      return res.status(400).json({ message: err.message });
+    }
+    return res.status(500).json({ message: 'Server error' });
+  }
+};
+
+// PUT /api/trips/:tripCode - update an existing trip
+const tripsUpdateTrip = async (req, res) => {
+  try {
+    const trip = await Trip.findOneAndUpdate(
+      { code: req.params.tripCode },
+      {
+        $set: {
+          name: req.body.name,
+          length: req.body.length,
+          start: req.body.start,
+          resort: req.body.resort,
+          perPerson: req.body.perPerson,
+          image: req.body.image,
+          description: req.body.description
+        }
+      },
+      { new: true, runValidators: true }
+    ).exec();
+
+    if (!trip) {
+      return res.status(404).json({ message: 'Trip not found' });
+    }
+
+    return res.status(200).json(trip);
+  } catch (err) {
+    console.error('Error updating trip:', err);
+    if (err.name === 'ValidationError') {
+      return res.status(400).json({ message: err.message });
+    }
+    return res.status(500).json({ message: 'Server error' });
+  }
+};
+
 module.exports = {
   tripsList,
-  tripsFindByCode
+  tripsFindByCode,
+  tripsAddTrip,
+  tripsUpdateTrip
 };

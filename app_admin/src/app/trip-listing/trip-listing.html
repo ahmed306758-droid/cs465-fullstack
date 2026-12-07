@@ -1,0 +1,11 @@
+<h2>Trip Listings</h2>
+
+<button routerLink="/add-trip">Add Trip</button>
+
+<p>{{ message() }}</p>
+
+<div class="trip-grid">
+  @for (trip of trips(); track trip.code) {
+    <app-trip-card [trip]="trip"></app-trip-card>
+  }
+</div>
