@@ -56,11 +56,23 @@ describe('TripCard', () => {
       .toContain('A mock trip for Angular testing.');
   });
 
-  it('should display edit and delete buttons', () => {
+  it('should display edit and delete buttons when authorized', () => {
+    fixture.componentRef.setInput('canManage', true);
+    fixture.detectChanges();
     expect(fixture.nativeElement.textContent)
       .toContain('Edit Trip');
 
     expect(fixture.nativeElement.textContent)
       .toContain('Delete Trip');
+  });
+  it('should hide administrative buttons when unauthorized', () => {
+    fixture.componentRef.setInput('canManage', false);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent)
+      .not.toContain('Edit Trip');
+
+    expect(fixture.nativeElement.textContent)
+      .not.toContain('Delete Trip');
   });
 });

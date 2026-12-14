@@ -10,9 +10,14 @@ import { Trip } from '../models/trip';
 })
 export class TripCard {
   @Input() trip!: Trip;
+  @Input() canManage = false;
   @Output() deleteRequested = new EventEmitter<string>();
 
   deleteTrip(): void {
+    if (!this.canManage) {
+      return;
+    }
+
     if (confirm(`Delete ${this.trip.name}?`)) {
       this.deleteRequested.emit(this.trip.code);
     }

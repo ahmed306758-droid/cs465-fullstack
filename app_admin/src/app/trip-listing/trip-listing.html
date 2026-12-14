@@ -1,6 +1,13 @@
 <h2>Trip Listings</h2>
 
-<button routerLink="/add-trip">Add Trip</button>
+@if (auth.isLoggedIn()) {
+  <button routerLink="/add-trip">Add Trip</button>
+} @else {
+  <div class="alert alert-info">
+    Please <a routerLink="/login">log in</a>
+    to manage vacation packages.
+  </div>
+}
 
 <p>{{ message() }}</p>
 
@@ -8,6 +15,7 @@
   @for (trip of trips(); track trip.code) {
     <app-trip-card
       [trip]="trip"
+      [canManage]="auth.isLoggedIn()"
       (deleteRequested)="deleteTrip($event)">
     </app-trip-card>
   }

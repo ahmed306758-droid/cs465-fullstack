@@ -87,7 +87,7 @@ const tripsUpdateTrip = async (req, res) => {
           description: req.body.description
         }
       },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ).exec();
 
     if (!trip) {

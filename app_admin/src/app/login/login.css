@@ -1,0 +1,12 @@
+.login-card {
+  max-width: 450px;
+  border-radius: 12px;
+}
+
+.form-control {
+  padding: 12px;
+}
+
+.btn {
+  padding: 10px;
+}

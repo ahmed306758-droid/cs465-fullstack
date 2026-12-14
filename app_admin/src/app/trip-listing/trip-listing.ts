@@ -1,8 +1,9 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Trip } from '../models/trip';
 import { TripDataService } from '../services/trip-data';
 import { TripCard } from '../trip-card/trip-card';
+import { AuthenticationService } from '../services/authentication';
 
 @Component({
   imports: [RouterLink, TripCard],
@@ -13,6 +14,7 @@ import { TripCard } from '../trip-card/trip-card';
 export class TripListing implements OnInit {
   trips = signal<Trip[]>([]);
   message = signal('Loading trips...');
+  public auth = inject(AuthenticationService);
 
   constructor(private tripDataService: TripDataService) {}
 
@@ -34,6 +36,11 @@ export class TripListing implements OnInit {
   }
 
   deleteTrip(tripCode: string): void {
+    if (!this.auth.isLoggedIn()) {
+      this.message.set('Please log in to delete trips.');
+      return;
+    }
+
     this.tripDataService.deleteTrip(tripCode).subscribe({
       next: () => {
         this.trips.update(trips =>

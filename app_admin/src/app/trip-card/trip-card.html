@@ -12,11 +12,13 @@
   <p><strong>Price:</strong> ${{ trip.perPerson }} per person</p>
   <p>{{ trip.description }}</p>
 
-  <button [routerLink]="['/edit-trip', trip.code]">
-    Edit Trip
-  </button>
+  @if (canManage) {
+    <button [routerLink]="['/edit-trip', trip.code]">
+      Edit Trip
+    </button>
 
-  <button class="delete-btn" (click)="deleteTrip()">
-    Delete Trip
-  </button>
+    <button class="delete-btn" (click)="deleteTrip()">
+      Delete Trip
+    </button>
+  }
 </div>
