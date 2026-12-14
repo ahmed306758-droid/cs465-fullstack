@@ -1,8 +1,12 @@
+require('dotenv').config();
 const mongoose = require('mongoose');
-const Trip = require('./app_server/models/travlr');
+const Trip = require('./app_api/models/travlr');
 const fs = require('fs');
 
-const dbURI = 'mongodb+srv://ahmed306758_db_user:C9hc6EQlvW19oxtJ@cluster0.smmjnys.mongodb.net/travlr';
+const dbURI = process.env.DB_URI;
+if (!dbURI) {
+  throw new Error('DB_URI is missing');
+}
 
 mongoose.connect(dbURI)
   .then(() => {
